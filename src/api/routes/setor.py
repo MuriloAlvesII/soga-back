@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from api.database import get_db
-from api.models.soga_models import Setor
-from api.schemas.setor import SetorCreate, SetorOut
+from src.api.database import get_db
+from src.auth.dependencies import obter_usuario_atual
+from src.api.models.soga_models import Setor
+from src.api.schemas.setor import SetorCreate, SetorOut
 
 router = APIRouter(prefix="/setores", tags=["Setores"])
 

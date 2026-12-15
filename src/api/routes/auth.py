@@ -1,20 +1,18 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from src.auth.security import criar_token_acesso, verificar_senha
 from src.api.database import get_db
 from src.api.models.soga_models import Usuario
+from src.api.schemas.auth import LoginSchema
 
 router = APIRouter(prefix="/auth", tags=["Autenticação"])
 
 
 @router.post("/login")
-def login(
-    form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)
-):
-    usuario = db.query(Usuario).filter(Usuario.email == form_data.username).first()
-    if not usuario or not verificar_senha(form_data.password, usuario.senha_hash):
+def login(dados: LoginSchema, db: Session = Depends(get_db)):
+    usuario = db.query(Usuario).filter(Usuario.email == dados.email).first()
+    if not usuario or not verificar_senha(dados.senha, usuario.senha_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Email ou senha incorretos",
