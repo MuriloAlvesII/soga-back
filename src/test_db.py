@@ -1,6 +1,6 @@
 from sqlalchemy import inspect
-from src.database import Base, engine
-import src.models  # noqa: F401
+from src.api.database import Base, engine
+import src.api.models  
 
 
 Base.metadata.create_all(bind=engine)

@@ -1,4 +1,4 @@
-from src.models.soga_models import (
+from src.api.models.soga_models import (
     ArquivoDigital,
     Categoria,
     Documento,
