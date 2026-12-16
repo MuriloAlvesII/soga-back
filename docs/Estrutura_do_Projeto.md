@@ -31,51 +31,26 @@ Este repositório é responsável pela camada de dados do sistema.
 ```text
 soga-db/
 ├── README.md
+├── requirements.txt
 ├── .gitignore
 │
-├── database/
-│   ├── migrations/
-│   └── seeds/
+├── docs/
+│   ├── Estrutura_do_Projeto.md
+│   └── Manual_de_Desenvolvimento.md
 │
 └── src/
+    ├── criar_tabelas.py          
+    │
+    ├── auth/
+    │   ├── security.py     — hash de senha e geração/validação de JWT
+    │   └── dependencies.py — proteção de rotas (exige login)
+    │
     └── api/
         ├── main.py
         ├── database.py
         ├── models/
-        └── routes/
-```
-
-### Database
-
-A pasta `database/` contém os recursos relacionados à estrutura e aos dados do banco.
-
-```text
-database/
-├── migrations/
-└── seeds/
-```
-
-#### Migrations
-
-As migrations são responsáveis pela criação e evolução da estrutura do banco de dados.
-
-Exemplo:
-
-```text
-001_create_perfil.sql
-002_create_setor.sql
-003_create_usuario.sql
-004_create_categoria.sql
-```
-
-#### Seeds
-
-Os seeds são utilizados para inserir dados iniciais ou dados de teste no banco.
-
-Exemplo:
-
-```text
-dados_iniciais.sql
+        ├── schemas/         — validação de entrada/saída (Pydantic)
+        └── routes/          — endpoints da API (CRUD de cada entidade)
 ```
 
 ### API
@@ -87,13 +62,14 @@ src/api/
 ├── main.py
 ├── database.py
 ├── models/
+├── schemas/
 └── routes/
 ```
 
-- `main.py` — inicialização da API;
-- `database.py` — conexão e acesso ao SQLite;
-- `models/` — representação das entidades utilizadas pela API;
-- `routes/` — definição das rotas/endpoints da API.
+- `models/` — representação das entidades utilizadas pela API (SQLAlchemy);
+- `schemas/` — validação dos dados de entrada e saída de cada rota (Pydantic);
+- `routes/` — definição das rotas/endpoints da API;
+- `auth/` (em `src/auth/`) — autenticação com JWT e proteção de rotas.
 
 ## Arquitetura
 
@@ -118,8 +94,7 @@ Banco de Dados
 ### Repositórios relacionados
 
 - **[soga-front](https://github.com/MuriloAlvesII/soga-frontend.git)** — interface, estética, aparência e experiência de uso do sistema.
-- **[soga-back](https://github.com/MuriloAlvesII/soga-backend.git)** — integração entre o frontend e o `soga-db`.
-- **[soga-db](https://github.com/MuriloAlvesII/soga-db.git)** — API e banco de dados do sistema.
+- **[soga-back](https://github.com/MuriloAlvesII/soga-db.git)** — API e banco de dados do sistema.
 
 ## Status
 
