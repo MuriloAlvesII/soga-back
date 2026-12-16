@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from src.api.routes import setor, auth, perfil, categoria, local_fisico, usuario, documento, arquivo_digital, relacao_documento
+from src.api.routes import setor, auth, perfil, categoria, local_fisico, usuario, documento, arquivo_digital, relacao_documento, historico_acao
 
 app = FastAPI(title="SOGA API")
 
@@ -13,6 +13,7 @@ app.include_router(usuario.router)
 app.include_router(documento.router)
 app.include_router(arquivo_digital.router)
 app.include_router(relacao_documento.router)
+app.include_router(historico_acao.router)
 
 @app.get("/")
 def raiz():
