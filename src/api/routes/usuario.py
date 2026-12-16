@@ -63,7 +63,7 @@ def atualizar_usuario(
     if not usuario:
         raise HTTPException(404, "Usuário não encontrado")
 
-    validar_foreign_keys(db, usuario.id_setor, usuario.id_perfil)
+    validar_foreign_keys(db, dados.id_setor, dados.id_perfil)
     
     usuario.nome = dados.nome
     usuario.email = dados.email
