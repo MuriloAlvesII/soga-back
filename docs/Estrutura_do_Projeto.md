@@ -13,10 +13,9 @@ Este repositório é responsável pela camada de dados do sistema.
 ## Responsabilidades
 
 - Gerenciamento do banco de dados SQLite;
-- Criação e manutenção da estrutura do banco;
-- Controle das migrations;
-- Inserção de dados iniciais para desenvolvimento e testes;
+- Criação e manutenção da estrutura do banco (via modelos do SQLAlchemy);
 - Desenvolvimento da API com FastAPI;
+- Autenticação de usuários e proteção de rotas com JWT;
 - Acesso e gerenciamento dos dados;
 - Disponibilização dos recursos necessários para integração com o `soga-back`.
 
@@ -24,7 +23,10 @@ Este repositório é responsável pela camada de dados do sistema.
 
 - Python
 - FastAPI
+- SQLAlchemy (ORM)
+- Pydantic (validação de dados)
 - SQLite
+- python-jose + passlib (autenticação JWT e hash de senha)
 
 ## Estrutura do projeto
 
@@ -39,7 +41,7 @@ soga-back/
 │   └── Manual_de_Desenvolvimento.md
 │
 └── src/
-    ├── criar_tabelas.py          
+    ├── test_db.py          (cria as tabelas no banco)
     │
     ├── auth/
     │   ├── security.py     — hash de senha e geração/validação de JWT
@@ -66,10 +68,16 @@ src/api/
 └── routes/
 ```
 
+- `main.py` — inicialização da API e registro das rotas;
+- `database.py` — conexão e acesso ao SQLite;
 - `models/` — representação das entidades utilizadas pela API (SQLAlchemy);
 - `schemas/` — validação dos dados de entrada e saída de cada rota (Pydantic);
-- `routes/` — definição das rotas/endpoints da API;
-- `auth/` (em `src/auth/`) — autenticação com JWT e proteção de rotas.
+- `routes/` — definição das rotas/endpoints da API, com o CRUD de cada entidade.
+
+### Autenticação (`src/auth/`)
+
+- `security.py` — gera o hash da senha no cadastro e cria/valida o token JWT no login;
+- `dependencies.py` — usado pelas rotas que exigem login; decodifica o token e identifica o usuário autenticado.
 
 ## Arquitetura
 
@@ -94,7 +102,8 @@ Banco de Dados
 ### Repositórios relacionados
 
 - **[soga-front](https://github.com/MuriloAlvesII/soga-frontend.git)** — interface, estética, aparência e experiência de uso do sistema.
-- **[soga-back](https://github.com/MuriloAlvesII/soga-db.git)** — API e banco de dados do sistema.
+- **[soga-back](https://github.com/MuriloAlvesII/soga-backend.git)** — integração entre o frontend e o `soga-db`.
+- **[soga-db](https://github.com/MuriloAlvesII/soga-db.git)** — API e banco de dados do sistema.
 
 ## Status
 
