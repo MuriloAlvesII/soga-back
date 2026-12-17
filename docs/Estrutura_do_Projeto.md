@@ -1,8 +1,8 @@
-# SOGA-DB
+# SOGA-BACK
 
 Repositório responsável pelo gerenciamento dos dados do **SOGA (Sistema de Organização e Gestão de Arquivos)**.
 
-O `soga-db` reúne o **banco de dados SQLite** e a **API desenvolvida com FastAPI**, responsável por disponibilizar os recursos de acesso e gerenciamento dos dados utilizados pelo sistema.
+O `soga-back` reúne o **banco de dados SQLite** e a **API desenvolvida com FastAPI**, responsável por disponibilizar os recursos de acesso e gerenciamento dos dados utilizados pelo sistema.
 
 ## Objetivo
 
@@ -29,7 +29,7 @@ Este repositório é responsável pela camada de dados do sistema.
 ## Estrutura do projeto
 
 ```text
-soga-db/
+soga-back/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
@@ -73,7 +73,7 @@ src/api/
 
 ## Arquitetura
 
-O `soga-db` faz parte de uma arquitetura dividida em três repositórios:
+O `soga-back` faz parte de uma arquitetura dividida em três repositórios:
 
 ```text
 SOGA-FRONT

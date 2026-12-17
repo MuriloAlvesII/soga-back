@@ -1,4 +1,4 @@
-# SOGA-DB
+# SOGA-BACK
 
 API e banco de dados do **SOGA (Sistema de Organização e Gestão de Arquivos)**, feita com FastAPI + SQLAlchemy, com autenticação via JWT.
 
