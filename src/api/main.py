@@ -1,8 +1,16 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from src.api.routes import setor, auth, perfil, categoria, local_fisico, usuario, documento, arquivo_digital, relacao_documento, historico_acao, permissao_acesso, solicitacao_acesso
 
 app = FastAPI(title="SOGA API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(auth.router)
 app.include_router(setor.router)
