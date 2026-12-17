@@ -17,7 +17,7 @@ pip install -r requirements.txt
 Na primeira vez que for rodar o projeto (ou sempre que apagar o arquivo `.db`), crie as tabelas:
 
 ```bash
-python -m src.test_db
+python -m src.criar_tabelas
 ```
 
 ### 3. Subir a API
