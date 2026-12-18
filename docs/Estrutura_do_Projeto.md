@@ -1,14 +1,14 @@
 # SOGA-BACK
 
-Repositório responsável pelo gerenciamento dos dados do **SOGA (Sistema de Organização e Gestão de Arquivos)**.
+Repositório responsável pela API e pelo banco de dados do **SOGA (Sistema de Organização e Gestão de Arquivos)**.
 
-O `soga-back` reúne o **banco de dados SQLite** e a **API desenvolvida com FastAPI**, responsável por disponibilizar os recursos de acesso e gerenciamento dos dados utilizados pelo sistema.
+O `soga-back` reúne o **banco de dados SQLite** e a **API desenvolvida com FastAPI**, responsável por disponibilizar os recursos de acesso e gerenciamento dos dados utilizados pelo sistema. O frontend (React) consome essa API diretamente nos componentes JSX.
 
 ## Objetivo
 
 O SOGA tem como objetivo melhorar a organização, o armazenamento e a recuperação de arquivos, proporcionando maior agilidade e eficiência na busca por documentos específicos.
 
-Este repositório é responsável pela camada de dados do sistema.
+Este repositório é responsável pela API e pela camada de dados do sistema.
 
 ## Responsabilidades
 
@@ -17,7 +17,7 @@ Este repositório é responsável pela camada de dados do sistema.
 - Desenvolvimento da API com FastAPI;
 - Autenticação de usuários e proteção de rotas com JWT;
 - Acesso e gerenciamento dos dados;
-- Disponibilização dos recursos necessários para integração com o `soga-back`.
+- Disponibilização dos recursos necessários para consumo pelo `soga-front`.
 
 ## Tecnologias
 
@@ -41,18 +41,18 @@ soga-back/
 │   └── Manual_de_Desenvolvimento.md
 │
 └── src/
-    ├── test_db.py          (cria as tabelas no banco)
+    ├── criar_tabelas.py     (cria as tabelas no banco)
     │
     ├── auth/
-    │   ├── security.py     — hash de senha e geração/validação de JWT
-    │   └── dependencies.py — proteção de rotas (exige login)
+    │   ├── security.py      — hash de senha e geração/validação de JWT
+    │   └── dependencies.py  — proteção de rotas (exige login)
     │
     └── api/
         ├── main.py
         ├── database.py
         ├── models/
-        ├── schemas/         — validação de entrada/saída (Pydantic)
-        └── routes/          — endpoints da API (CRUD de cada entidade)
+        ├── schemas/          — validação de entrada/saída (Pydantic)
+        └── routes/           — endpoints da API (CRUD de cada entidade)
 ```
 
 ### API
@@ -81,18 +81,15 @@ src/api/
 
 ## Arquitetura
 
-O `soga-back` faz parte de uma arquitetura dividida em três repositórios:
+O `soga-back` faz parte de uma arquitetura dividida em dois repositórios:
 
 ```text
 SOGA-FRONT
 Interface, estética e aparência
+(consome a API diretamente nos componentes React)
         │
         ▼
 SOGA-BACK
-Integração entre Front e DB
-        │
-        ▼
-SOGA-DB
 FastAPI + SQLite
         │
         ▼
@@ -101,9 +98,8 @@ Banco de Dados
 
 ### Repositórios relacionados
 
-- **[soga-front](https://github.com/MuriloAlvesII/soga-frontend.git)** — interface, estética, aparência e experiência de uso do sistema.
-- **[soga-back](https://github.com/MuriloAlvesII/soga-backend.git)** — integração entre o frontend e o `soga-db`.
-- **[soga-db](https://github.com/MuriloAlvesII/soga-db.git)** — API e banco de dados do sistema.
+- **[soga-front](https://github.com/MuriloAlvesII/soga-frontend.git)** — interface, estética, aparência e experiência de uso do sistema, consome a API deste repositório.
+- **[soga-back](https://github.com/MuriloAlvesII/soga-back.git)** — este repositório: API e banco de dados do sistema.
 
 ## Status
 
