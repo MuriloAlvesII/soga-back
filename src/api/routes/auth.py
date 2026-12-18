@@ -17,5 +17,12 @@ def login(dados: LoginSchema, db: Session = Depends(get_db)):
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Email ou senha incorretos",
         )
+
+    if not usuario.ativo:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Usuário inativo",
+        )
+
     token = criar_token_acesso({"sub": usuario.email})
     return {"access_token": token, "token_type": "bearer"}

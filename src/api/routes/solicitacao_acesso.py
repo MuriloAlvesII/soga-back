@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from src.api.database import get_db
 from src.auth.dependencies import obter_usuario_atual
-from src.api.models.soga_models import Documento, SolicitacaoAcesso, Usuario
+from src.api.models.soga_models import Documento, PermissaoAcesso, SolicitacaoAcesso, Usuario
 from src.api.schemas.solicitacao_acesso import (
     AtualizarStatusSchema,
     SolicitacaoAcessoCreate,
@@ -63,6 +63,25 @@ def atualizar_status(
         raise HTTPException(400, f"Status inválido. Use um destes: {', '.join(STATUS_VALIDOS)}")
 
     solicitacao.status = dados.status
+
+    if dados.status == "APROVADA":
+        permissao = (
+            db.query(PermissaoAcesso)
+            .filter(
+                PermissaoAcesso.id_usuario == solicitacao.id_usuario,
+                PermissaoAcesso.id_documento == solicitacao.id_documento,
+            )
+            .first()
+        )
+        if permissao:
+            permissao.visualizar = True
+        else:
+            db.add(PermissaoAcesso(
+                id_usuario=solicitacao.id_usuario,
+                id_documento=solicitacao.id_documento,
+                visualizar=True,
+            ))
+
     db.commit()
     db.refresh(solicitacao)
     return solicitacao

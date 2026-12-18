@@ -29,4 +29,11 @@ def obter_usuario_atual(
     usuario = db.query(Usuario).filter(Usuario.email == email).first()
     if usuario is None:
         raise credenciais_invalidas
+
+    if not usuario.ativo:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Usuário inativo",
+        )
+
     return usuario
